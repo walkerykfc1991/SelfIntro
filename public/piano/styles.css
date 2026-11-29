@@ -114,6 +114,40 @@ a:hover {
   user-select: none;
 }
 
+.topbar-links {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.wa-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 180, 131, 0.35);
+  background: rgba(20, 15, 12, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--sand);
+  text-decoration: none;
+}
+
+.wa-link svg {
+  display: block;
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.wa-link:hover,
+.wa-link:focus-visible {
+  color: var(--gold);
+  border-color: rgba(212, 180, 131, 0.75);
+  outline: none;
+}
+
 .hero {
   position: relative;
   isolation: isolate;
