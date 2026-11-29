@@ -153,15 +153,12 @@ a:hover {
 }
 
 .wa-link:hover,
-.wa-link:focus-visible {
+.wa-link:focus-visible,
+.ig-icon:hover,
+.ig-icon:focus-visible {
   color: var(--gold);
   border-color: rgba(212, 180, 131, 0.75);
   outline: none;
-}
-
-.ig-icon {
-  cursor: default;
-  user-select: none;
 }
 
 .hero {
