@@ -833,6 +833,27 @@ html.is-sequenced .summary-rule span {
   margin-top: 1.4rem;
 }
 
+.footer-contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem 1.4rem;
+  margin-top: 1.4rem;
+}
+
+.footer-contact-row .contact {
+  margin-top: 0;
+}
+
+.footer-contact-row > a {
+  color: var(--quiet);
+  text-decoration: none;
+}
+
+.footer-contact-row > a:hover {
+  color: var(--signal);
+}
+
 .footer-role {
   margin: 1.4rem 0 0;
   color: var(--quiet);
