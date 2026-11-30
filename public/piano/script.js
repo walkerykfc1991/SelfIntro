@@ -103,6 +103,70 @@
     });
   }
 
+
+  function setupCertDialog() {
+    const certDialog = document.getElementById("cert-dialog");
+    if (!certDialog) return;
+
+    const stage = certDialog.querySelector(".cert-dialog-stage");
+    const heading = document.getElementById("cert-dialog-title");
+    const closeBtn = certDialog.querySelector("[data-close-cert]");
+    let opener = null;
+
+    function openCert(card, button) {
+      opener = button;
+      const sheet = card.querySelector(".cert-sheet");
+      const title = card.querySelector("figcaption h3");
+      if (stage) {
+        stage.replaceChildren();
+        if (sheet) stage.appendChild(sheet.cloneNode(true));
+      }
+      if (heading) {
+        heading.replaceChildren();
+        if (title) {
+          title.querySelectorAll("[data-copy]").forEach((span) => {
+            heading.appendChild(span.cloneNode(true));
+          });
+        }
+      }
+      if (typeof certDialog.showModal === "function") {
+        certDialog.showModal();
+      } else {
+        certDialog.setAttribute("open", "");
+      }
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeCert() {
+      if (typeof certDialog.close === "function" && certDialog.open) {
+        certDialog.close();
+      } else {
+        certDialog.removeAttribute("open");
+        restoreFocus();
+      }
+    }
+
+    function restoreFocus() {
+      if (stage) stage.replaceChildren();
+      if (heading) heading.replaceChildren();
+      if (opener) opener.focus();
+      opener = null;
+    }
+
+    certDialog.addEventListener("close", restoreFocus);
+    if (closeBtn) closeBtn.addEventListener("click", closeCert);
+    certDialog.addEventListener("click", (event) => {
+      if (event.target === certDialog) closeCert();
+    });
+
+    document.querySelectorAll(".cert-open").forEach((button) => {
+      button.addEventListener("click", () => {
+        const card = button.closest(".cert-card");
+        if (card) openCert(card, button);
+      });
+    });
+  }
+
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const revealBlocks = document.querySelectorAll("[data-reveal]");
 
@@ -121,6 +185,7 @@
   }
 
   setupLanguageMenu();
+  setupCertDialog();
 
   const dialog = document.getElementById("map-dialog");
   if (!dialog || typeof L === "undefined") return;
