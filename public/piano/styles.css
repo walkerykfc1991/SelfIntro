@@ -1,4 +1,12 @@
 /* 鋼琴老師介紹 — original concept page. Palette and type only. */
+@font-face {
+  font-family: "Gloria Hallelujah";
+  src: url("fonts/GloriaHallelujah-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --ink: #140F0C;
   --panel: #1E1712;
@@ -11,6 +19,7 @@
   --gutter: clamp(1.15rem, 4vw, 3.5rem);
   --serif: "Noto Serif TC", "Songti TC", "PMingLiU", "PingFang TC", serif;
   --sans: "Noto Sans TC", "PingFang TC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
+  --hand: "Gloria Hallelujah", "Segoe Print", "Comic Sans MS", cursive;
 }
 
 *,
@@ -233,6 +242,33 @@ a:hover {
   font-weight: 600;
   letter-spacing: 0.08em;
   line-height: 1.05;
+}
+
+.teacher-name {
+  font-family: var(--hand);
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.hero h1.teacher-name {
+  font-family: var(--hand);
+  font-size: clamp(2.6rem, 12vw, 6.2rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.18;
+}
+
+.intro-copy .teacher-name,
+.section-lead .teacher-name {
+  font-size: 1.18em;
+}
+
+.hero-title .teacher-name,
+.footer-name .teacher-name,
+.fps-meta .teacher-name {
+  font-weight: 400;
 }
 
 .hero-title {
