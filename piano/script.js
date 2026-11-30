@@ -184,8 +184,82 @@
     revealBlocks.forEach((el) => observer.observe(el));
   }
 
+
+  function setupTopicNav() {
+    const nav = document.querySelector(".topic-nav");
+    if (!nav) return;
+
+    const links = [...nav.querySelectorAll(".topic-link")];
+    const sections = links
+      .map((link) => {
+        const id = link.getAttribute("href");
+        return id ? document.querySelector(id) : null;
+      })
+      .filter(Boolean);
+    if (!sections.length) return;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let lock = false;
+    let unlockTimer;
+
+    function setCurrent(id) {
+      links.forEach((link) => {
+        const on = link.getAttribute("href") === `#${id}`;
+        if (on) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    }
+
+    function currentFromScroll() {
+      const line = 96;
+      let current = sections[0];
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= line) current = section;
+      }
+      return current;
+    }
+
+    function updateFromScroll() {
+      if (lock) return;
+      const current = currentFromScroll();
+      if (current && current.id) setCurrent(current.id);
+    }
+
+    links.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const target = document.querySelector(link.getAttribute("href"));
+        if (!target) return;
+        event.preventDefault();
+        lock = true;
+        window.clearTimeout(unlockTimer);
+        setCurrent(target.id);
+        target.scrollIntoView({
+          behavior: reduceMotion ? "auto" : "smooth",
+          block: "start",
+        });
+        try {
+          history.replaceState(null, "", `#${target.id}`);
+        } catch (e) {
+          /* ignore */
+        }
+        const unlock = () => {
+          lock = false;
+          updateFromScroll();
+        };
+        if ("onscrollend" in window) {
+          window.addEventListener("scrollend", unlock, { once: true });
+        }
+        unlockTimer = window.setTimeout(unlock, reduceMotion ? 50 : 700);
+      });
+    });
+
+    window.addEventListener("scroll", updateFromScroll, { passive: true });
+    updateFromScroll();
+  }
+
   setupLanguageMenu();
   setupCertDialog();
+  setupTopicNav();
 
   const dialog = document.getElementById("map-dialog");
   if (!dialog || typeof L === "undefined") return;
