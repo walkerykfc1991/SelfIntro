@@ -1,4 +1,108 @@
 (() => {
+  const LANG_KEY = "piano-lang";
+
+  function currentLang() {
+    return document.documentElement.lang === "zh-Hant" ? "zh-Hant" : "en";
+  }
+
+  function applyI18n(lang) {
+    const useEn = lang === "en";
+    document.documentElement.lang = useEn ? "en" : "zh-Hant";
+
+    const title = document.querySelector("title");
+    if (title) {
+      const next = title.getAttribute(useEn ? "data-copy-en" : "data-copy-zh");
+      if (next) document.title = next;
+    }
+
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) {
+      const next = meta.getAttribute(useEn ? "data-copy-en" : "data-copy-zh");
+      if (next) meta.setAttribute("content", next);
+    }
+
+    document.querySelectorAll("[data-aria-en]").forEach((el) => {
+      const value = el.getAttribute(useEn ? "data-aria-en" : "data-aria-zh");
+      if (value) el.setAttribute("aria-label", value);
+    });
+
+    document.querySelectorAll("[data-alt-en]").forEach((el) => {
+      const value = el.getAttribute(useEn ? "data-alt-en" : "data-alt-zh");
+      if (value) el.setAttribute("alt", value);
+    });
+
+    document.querySelectorAll(".lang-option").forEach((btn) => {
+      btn.setAttribute("aria-current", btn.getAttribute("data-lang") === document.documentElement.lang ? "true" : "false");
+    });
+  }
+
+  function setLang(lang) {
+    const next = lang === "zh-Hant" ? "zh-Hant" : "en";
+    try {
+      localStorage.setItem(LANG_KEY, next);
+    } catch (e) {
+      /* ignore quota or private mode */
+    }
+    applyI18n(next);
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("lang", next === "zh-Hant" ? "zh" : "en");
+      window.history.replaceState({}, "", url);
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
+  function setupLanguageMenu() {
+    applyI18n(currentLang());
+
+    const toggle = document.getElementById("lang-toggle");
+    const popup = document.getElementById("lang-popup");
+    if (!toggle || !popup) return;
+
+    function isOpen() {
+      return !popup.hasAttribute("hidden");
+    }
+
+    function openMenu() {
+      popup.removeAttribute("hidden");
+      toggle.setAttribute("aria-expanded", "true");
+    }
+
+    function closeMenu() {
+      popup.setAttribute("hidden", "");
+      toggle.setAttribute("aria-expanded", "false");
+    }
+
+    toggle.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (isOpen()) closeMenu();
+      else openMenu();
+    });
+
+    popup.querySelectorAll(".lang-option").forEach((btn) => {
+      btn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        setLang(btn.getAttribute("data-lang"));
+        closeMenu();
+        toggle.focus();
+      });
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!isOpen()) return;
+      if (popup.contains(event.target) || toggle.contains(event.target)) return;
+      closeMenu();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && isOpen()) {
+        closeMenu();
+        toggle.focus();
+      }
+    });
+  }
+
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const revealBlocks = document.querySelectorAll("[data-reveal]");
 
@@ -15,6 +119,8 @@
     );
     revealBlocks.forEach((el) => observer.observe(el));
   }
+
+  setupLanguageMenu();
 
   const dialog = document.getElementById("map-dialog");
   if (!dialog || typeof L === "undefined") return;
@@ -34,6 +140,11 @@
     iconAnchor: [9, 16],
     popupAnchor: [0, -16],
   });
+
+  function pick(button, base) {
+    const en = currentLang() === "en";
+    return button.getAttribute(en ? `data-${base}-en` : `data-${base}-zh`) || "";
+  }
 
   function setView(lat, lng, label) {
     const here = [lat, lng];
@@ -61,17 +172,22 @@
   function openMap(button) {
     const lat = Number(button.dataset.lat);
     const lng = Number(button.dataset.lng);
-    const title = button.dataset.title;
-    const venue = button.dataset.venue;
-    const pin = button.dataset.pin;
-    const caption = button.dataset.caption;
+    const title = pick(button, "title");
+    const venue = pick(button, "venue");
+    const pin = pick(button, "pin");
+    const caption = pick(button, "caption");
     const sample = button.dataset.sample === "true";
+    const en = currentLang() === "en";
 
     mapTitle.textContent = `${title} · ${venue}`;
     mapCaption.textContent = caption;
     mapNote.textContent = sample
-      ? "此標針位置為示範用途，場地名稱或工作室地址同屬概念樣本。"
-      : "地圖標示該場地的公開位置。";
+      ? en
+        ? "This pin is for demonstration only. The venue name or studio address is also a concept sample."
+        : "此標針位置為示範用途，場地名稱或工作室地址同屬概念樣本。"
+      : en
+        ? "The map marks the venue's public location."
+        : "地圖標示該場地的公開位置。";
 
     if (typeof dialog.showModal === "function") {
       dialog.showModal();

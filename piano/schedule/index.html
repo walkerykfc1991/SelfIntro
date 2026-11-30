@@ -1,14 +1,35 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script>
+      (function () {
+        var KEY = "piano-lang";
+        var lang = "en";
+        try {
+          var q = new URLSearchParams(location.search).get("lang");
+          if (q === "en" || q === "zh" || q === "zh-Hant") {
+            lang = q === "en" ? "en" : "zh-Hant";
+          } else {
+            var saved = localStorage.getItem(KEY);
+            if (saved === "en" || saved === "zh-Hant") lang = saved;
+          }
+        } catch (e) {}
+        document.documentElement.lang = lang;
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#140F0C" />
-    <title>時間表與收費（概念樣本）</title>
+    <title
+      data-copy-zh="時間表與收費（概念樣本）"
+      data-copy-en="Timetable &amp; Fees (Concept Sample)"
+    >Timetable &amp; Fees (Concept Sample)</title>
     <meta
       name="description"
-      content="鋼琴老師 Asia Chow 的每週課堂時間表與轉數快收費概念樣本。本頁不能預約，亦不是真實收款帳戶。"
+      data-copy-zh="鋼琴老師 Asia Chow 的每週課堂時間表與轉數快收費概念樣本。本頁不能預約，亦不是真實收款帳戶。"
+      data-copy-en="A concept sample of piano teacher Asia Chow's weekly lesson timetable and FPS / Faster Payment fees. This page cannot be used to book lessons, and is not a live receiving account."
+      content="A concept sample of piano teacher Asia Chow's weekly lesson timetable and FPS / Faster Payment fees. This page cannot be used to book lessons, and is not a live receiving account."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,10 +41,42 @@
     <link rel="stylesheet" href="schedule.css" />
   </head>
   <body class="schedule-page">
-    <a class="skip-link" href="#timetable">跳至內容</a>
+    <a class="skip-link" href="#timetable">
+      <span data-copy="zh-Hant">跳至內容</span>
+      <span data-copy="en">Skip to content</span>
+    </a>
 
     <div class="topbar">
-      <a class="schedule-link" href="../">返回鋼琴老師介紹</a>
+      <div class="topbar-start">
+        <div class="lang-menu">
+          <button
+            type="button"
+            class="lang-toggle"
+            id="lang-toggle"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="lang-popup"
+          >
+            <span class="lang-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="visually-hidden">
+              <span data-copy="zh-Hant">選擇語言</span>
+              <span data-copy="en">Choose language</span>
+            </span>
+          </button>
+          <div class="lang-popup" id="lang-popup" hidden role="menu" aria-labelledby="lang-toggle">
+            <p class="lang-popup-label">
+              <span data-copy="zh-Hant">語言</span>
+              <span data-copy="en">Language</span>
+            </p>
+            <button type="button" class="lang-option" role="menuitem" data-lang="zh-Hant">中文</button>
+            <button type="button" class="lang-option" role="menuitem" data-lang="en">English</button>
+          </div>
+        </div>
+        <a class="schedule-link" href="../">
+          <span data-copy="zh-Hant">返回鋼琴老師介紹</span>
+          <span data-copy="en">Back to the piano teacher page</span>
+        </a>
+      </div>
       <div class="topbar-links">
         <a
           class="ig-icon"
@@ -58,177 +111,202 @@
     </div>
 
     <header class="schedule-hero" data-reveal>
-      <p class="section-kicker">概念樣本</p>
-      <h1>時間表與收費</h1>
-      <p class="hero-title"><span class="teacher-name">Asia Chow</span> · 鋼琴老師</p>
+      <p class="section-kicker">
+        <span data-copy="zh-Hant">概念樣本</span>
+        <span data-copy="en">Concept sample</span>
+      </p>
+      <h1>
+        <span data-copy="zh-Hant">時間表與收費</span>
+        <span data-copy="en">Timetable &amp; Fees</span>
+      </h1>
+      <p class="hero-title">
+        <span class="teacher-name">Asia Chow</span>
+        <span data-copy="zh-Hant"> · 鋼琴老師</span>
+        <span data-copy="en"> · Piano Teacher</span>
+      </p>
       <p class="intro-copy">
-        學生可在此查看課堂時間與轉數快收費樣版。本頁只供概念示範，不能預約或提交申請，亦不是真實收款帳戶。
+        <span data-copy="zh-Hant">學生可在此查看課堂時間與轉數快收費樣版。本頁只供概念示範，不能預約或提交申請，亦不是真實收款帳戶。</span>
+        <span data-copy="en">Students can view lesson times and an FPS / Faster Payment fee template here. This page is a concept demonstration only. You cannot book a lesson or submit an application, and it is not a live receiving account.</span>
       </p>
     </header>
 
     <main>
       <section class="section" id="timetable" data-reveal>
-        <p class="section-kicker">樣本</p>
-        <h2>每週課堂時間表</h2>
+        <p class="section-kicker">
+          <span data-copy="zh-Hant">樣本</span>
+          <span data-copy="en">Sample</span>
+        </p>
+        <h2>
+          <span data-copy="zh-Hant">每週課堂時間表</span>
+          <span data-copy="en">Weekly Lesson Timetable</span>
+        </h2>
         <p class="section-lead">
-          以下為 <span class="teacher-name">Asia Chow</span> 老師的概念樣本時間表，僅供版面參考。標示「可預約」或「已額滿」同屬靜態樣本，本頁不能預約或更改時段。課堂多於大埔工作室進行；個別預備時段或於沙田大會堂（見介紹頁活動樣本）。
+          <span data-copy="zh-Hant">以下為 <span class="teacher-name">Asia Chow</span> 老師的概念樣本時間表，僅供版面參考。標示「可預約」或「已額滿」同屬靜態樣本，本頁不能預約或更改時段。課堂多於大埔工作室進行；個別預備時段或於沙田大會堂（見介紹頁活動樣本）。</span>
+          <span data-copy="en">The following is a concept-sample timetable for teacher <span class="teacher-name">Asia Chow</span>, for layout only. Labels such as “Available” or “Fully booked” are also static samples. This page cannot be used to book or change a slot. Most lessons take place at the Tai Po Studio; some rehearsal slots may be at Sha Tin Town Hall (see the sample events on the introduction page).</span>
         </p>
         <div class="week-board">
-          <section class="day-col" aria-label="星期一">
-            <h3>星期一</h3>
+          <section class="day-col" aria-label="Monday" data-aria-zh="星期一" data-aria-en="Monday">
+            <h3><span data-copy="zh-Hant">星期一</span><span data-copy="en">Monday</span></h3>
             <ul class="slot-list">
               <li>
                 <p class="slot-time">16:00–16:45</p>
-                <p class="slot-name">兒童初學</p>
-                <p class="slot-venue">大埔工作室 <span class="sample-tag">樣本</span></p>
-                <span class="slot-status is-full">已額滿</span>
+                <p class="slot-name"><span data-copy="zh-Hant">兒童初學</span><span data-copy="en">Children's Beginner</span></p>
+                <p class="slot-venue"><span data-copy="zh-Hant">大埔工作室</span><span data-copy="en">Tai Po Studio</span> <span class="sample-tag"><span data-copy="zh-Hant">樣本</span><span data-copy="en">Sample</span></span></p>
+                <span class="slot-status is-full"><span data-copy="zh-Hant">已額滿</span><span data-copy="en">Fully booked</span></span>
               </li>
               <li>
                 <p class="slot-time">17:00–17:45</p>
-                <p class="slot-name">初級課堂</p>
-                <p class="slot-venue">大埔工作室 <span class="sample-tag">樣本</span></p>
-                <span class="slot-status is-open">可預約</span>
+                <p class="slot-name"><span data-copy="zh-Hant">初級課堂</span><span data-copy="en">Beginner Lesson</span></p>
+                <p class="slot-venue"><span data-copy="zh-Hant">大埔工作室</span><span data-copy="en">Tai Po Studio</span> <span class="sample-tag"><span data-copy="zh-Hant">樣本</span><span data-copy="en">Sample</span></span></p>
+                <span class="slot-status is-open"><span data-copy="zh-Hant">可預約</span><span data-copy="en">Available</span></span>
               </li>
               <li>
                 <p class="slot-time">18:00–18:45</p>
-                <p class="slot-name">中級課堂</p>
-                <p class="slot-venue">大埔工作室 <span class="sample-tag">樣本</span></p>
-                <span class="slot-status is-full">已額滿</span>
+                <p class="slot-name"><span data-copy="zh-Hant">中級課堂</span><span data-copy="en">Intermediate Lesson</span></p>
+                <p class="slot-venue"><span data-copy="zh-Hant">大埔工作室</span><span data-copy="en">Tai Po Studio</span> <span class="sample-tag"><span data-copy="zh-Hant">樣本</span><span data-copy="en">Sample</span></span></p>
+                <span class="slot-status is-full"><span data-copy="zh-Hant">已額滿</span><span data-copy="en">Fully booked</span></span>
               </li>
             </ul>
           </section>
-          <section class="day-col" aria-label="星期二">
-            <h3>星期二</h3>
+          <section class="day-col" aria-label="Tuesday" data-aria-zh="星期二" data-aria-en="Tuesday">
+            <h3><span data-copy="zh-Hant">星期二</span><span data-copy="en">Tuesday</span></h3>
             <ul class="slot-list">
               <li>
                 <p class="slot-time">16:00–16:45</p>
-                <p class="slot-name">兒童初學</p>
-                <p class="slot-venue">大埔工作室 <span class="sample-tag">樣本</span></p>
-                <span class="slot-status is-open">可預約</span>
+                <p class="slot-name"><span data-copy="zh-Hant">兒童初學</span><span data-copy="en">Children's Beginner</span></p>
+                <p class="slot-venue"><span data-copy="zh-Hant">大埔工作室</span><span data-copy="en">Tai Po Studio</span> <span class="sample-tag"><span data-copy="zh-Hant">樣本</span><span data-copy="en">Sample</span></span></p>
+                <span class="slot-status is-open"><span data-copy="zh-Hant">可預約</span><span data-copy="en">Available</span></span>
               </li>
               <li>
                 <p class="slot-time">17:00–17:45</p>
-                <p class="slot-name">成人初學</p>
-                <p class="slot-venue">大埔工作室 <span class="sample-tag">樣本</span></p>
-                <span class="slot-status is-full">已額滿</span>
+                <p class="slot-name"><span data-copy="zh-Hant">成人初學</span><span data-copy="en">Adult Beginner</span></p>
+                <p class="slot-venue"><span data-copy="zh-Hant">大埔工作室</span><span data-copy="en">Tai Po Studio</span> <span class="sample-tag"><span data-copy="zh-Hant">樣本</span><span data-copy="en">Sample</span></span></p>
+                <span class="slot-status is-full"><span data-copy="zh-Hant">已額滿</span><span data-copy="en">Fully booked</span></span>
               </li>
               <li>
                 <p class="slot-time">19:00–19:45</p>
-                <p class="slot-name">進階課堂</p>
-                <p class="slot-venue">大埔工作室 <span class="sample-tag">樣本</span></p>
-                <span class="slot-status is-open">可預約</span>
+                <p class="slot-name"><span data-copy="zh-Hant">進階課堂</span><span data-copy="en">Advanced Lesson</span></p>
+                <p class="slot-venue"><span data-copy="zh-Hant">大埔工作室</span><span data-copy="en">Tai Po Studio</span> <span class="sample-tag"><span data-copy="zh-Hant">樣本</span><span data-copy="en">Sample</span></span></p>
+                <span class="slot-status is-open"><span data-copy="zh-Hant">可預約</span><span data-copy="en">Available</span></span>
               </li>
             </ul>
           </section>
-          <section class="day-col" aria-label="星期三">
-            <h3>星期三</h3>
+          <section class="day-col" aria-label="Wednesday" data-aria-zh="星期三" data-aria-en="Wednesday">
+            <h3><span data-copy="zh-Hant">星期三</span><span data-copy="en">Wednesday</span></h3>
             <ul class="slot-list">
               <li>
                 <p class="slot-time">16:30–17:15</p>
-                <p class="slot-name">初級課堂</p>
-                <p class="slot-venue">大埔工作室 <span class="sample-tag">樣本</span></p>
-                <span class="slot-status is-full">已額滿</span>
+                <p class="slot-name"><span data-copy="zh-Hant">初級課堂</span><span data-copy="en">Beginner Lesson</span></p>
+                <p class="slot-venue"><span data-copy="zh-Hant">大埔工作室</span><span data-copy="en">Tai Po Studio</span> <span class="sample-tag"><span data-copy="zh-Hant">樣本</span><span data-copy="en">Sample</span></span></p>
+                <span class="slot-status is-full"><span data-copy="zh-Hant">已額滿</span><span data-copy="en">Fully booked</span></span>
               </li>
               <li>
                 <p class="slot-time">17:30–18:15</p>
-                <p class="slot-name">中級課堂</p>
-                <p class="slot-venue">大埔工作室 <span class="sample-tag">樣本</span></p>
-                <span class="slot-status is-open">可預約</span>
+                <p class="slot-name"><span data-copy="zh-Hant">中級課堂</span><span data-copy="en">Intermediate Lesson</span></p>
+                <p class="slot-venue"><span data-copy="zh-Hant">大埔工作室</span><span data-copy="en">Tai Po Studio</span> <span class="sample-tag"><span data-copy="zh-Hant">樣本</span><span data-copy="en">Sample</span></span></p>
+                <span class="slot-status is-open"><span data-copy="zh-Hant">可預約</span><span data-copy="en">Available</span></span>
               </li>
             </ul>
           </section>
-          <section class="day-col" aria-label="星期四">
-            <h3>星期四</h3>
+          <section class="day-col" aria-label="Thursday" data-aria-zh="星期四" data-aria-en="Thursday">
+            <h3><span data-copy="zh-Hant">星期四</span><span data-copy="en">Thursday</span></h3>
             <ul class="slot-list">
               <li>
                 <p class="slot-time">16:00–16:45</p>
-                <p class="slot-name">兒童初學</p>
-                <p class="slot-venue">大埔工作室 <span class="sample-tag">樣本</span></p>
-                <span class="slot-status is-full">已額滿</span>
+                <p class="slot-name"><span data-copy="zh-Hant">兒童初學</span><span data-copy="en">Children's Beginner</span></p>
+                <p class="slot-venue"><span data-copy="zh-Hant">大埔工作室</span><span data-copy="en">Tai Po Studio</span> <span class="sample-tag"><span data-copy="zh-Hant">樣本</span><span data-copy="en">Sample</span></span></p>
+                <span class="slot-status is-full"><span data-copy="zh-Hant">已額滿</span><span data-copy="en">Fully booked</span></span>
               </li>
               <li>
                 <p class="slot-time">18:00–18:45</p>
-                <p class="slot-name">成人持續進修</p>
-                <p class="slot-venue">大埔工作室 <span class="sample-tag">樣本</span></p>
-                <span class="slot-status is-open">可預約</span>
+                <p class="slot-name"><span data-copy="zh-Hant">成人持續進修</span><span data-copy="en">Adult Continuing</span></p>
+                <p class="slot-venue"><span data-copy="zh-Hant">大埔工作室</span><span data-copy="en">Tai Po Studio</span> <span class="sample-tag"><span data-copy="zh-Hant">樣本</span><span data-copy="en">Sample</span></span></p>
+                <span class="slot-status is-open"><span data-copy="zh-Hant">可預約</span><span data-copy="en">Available</span></span>
               </li>
             </ul>
           </section>
-          <section class="day-col" aria-label="星期五">
-            <h3>星期五</h3>
+          <section class="day-col" aria-label="Friday" data-aria-zh="星期五" data-aria-en="Friday">
+            <h3><span data-copy="zh-Hant">星期五</span><span data-copy="en">Friday</span></h3>
             <ul class="slot-list">
               <li>
                 <p class="slot-time">16:00–16:45</p>
-                <p class="slot-name">初級課堂</p>
-                <p class="slot-venue">大埔工作室 <span class="sample-tag">樣本</span></p>
-                <span class="slot-status is-open">可預約</span>
+                <p class="slot-name"><span data-copy="zh-Hant">初級課堂</span><span data-copy="en">Beginner Lesson</span></p>
+                <p class="slot-venue"><span data-copy="zh-Hant">大埔工作室</span><span data-copy="en">Tai Po Studio</span> <span class="sample-tag"><span data-copy="zh-Hant">樣本</span><span data-copy="en">Sample</span></span></p>
+                <span class="slot-status is-open"><span data-copy="zh-Hant">可預約</span><span data-copy="en">Available</span></span>
               </li>
               <li>
                 <p class="slot-time">17:00–17:45</p>
-                <p class="slot-name">中級課堂</p>
-                <p class="slot-venue">大埔工作室 <span class="sample-tag">樣本</span></p>
-                <span class="slot-status is-full">已額滿</span>
+                <p class="slot-name"><span data-copy="zh-Hant">中級課堂</span><span data-copy="en">Intermediate Lesson</span></p>
+                <p class="slot-venue"><span data-copy="zh-Hant">大埔工作室</span><span data-copy="en">Tai Po Studio</span> <span class="sample-tag"><span data-copy="zh-Hant">樣本</span><span data-copy="en">Sample</span></span></p>
+                <span class="slot-status is-full"><span data-copy="zh-Hant">已額滿</span><span data-copy="en">Fully booked</span></span>
               </li>
               <li>
                 <p class="slot-time">18:30–19:15</p>
-                <p class="slot-name">演奏預備</p>
-                <p class="slot-venue">大埔工作室 <span class="sample-tag">樣本</span></p>
-                <span class="slot-status is-open">可預約</span>
+                <p class="slot-name"><span data-copy="zh-Hant">演奏預備</span><span data-copy="en">Recital Preparation</span></p>
+                <p class="slot-venue"><span data-copy="zh-Hant">大埔工作室</span><span data-copy="en">Tai Po Studio</span> <span class="sample-tag"><span data-copy="zh-Hant">樣本</span><span data-copy="en">Sample</span></span></p>
+                <span class="slot-status is-open"><span data-copy="zh-Hant">可預約</span><span data-copy="en">Available</span></span>
               </li>
             </ul>
           </section>
-          <section class="day-col" aria-label="星期六">
-            <h3>星期六</h3>
+          <section class="day-col" aria-label="Saturday" data-aria-zh="星期六" data-aria-en="Saturday">
+            <h3><span data-copy="zh-Hant">星期六</span><span data-copy="en">Saturday</span></h3>
             <ul class="slot-list">
               <li>
                 <p class="slot-time">10:00–10:45</p>
-                <p class="slot-name">兒童初學</p>
-                <p class="slot-venue">大埔工作室 <span class="sample-tag">樣本</span></p>
-                <span class="slot-status is-full">已額滿</span>
+                <p class="slot-name"><span data-copy="zh-Hant">兒童初學</span><span data-copy="en">Children's Beginner</span></p>
+                <p class="slot-venue"><span data-copy="zh-Hant">大埔工作室</span><span data-copy="en">Tai Po Studio</span> <span class="sample-tag"><span data-copy="zh-Hant">樣本</span><span data-copy="en">Sample</span></span></p>
+                <span class="slot-status is-full"><span data-copy="zh-Hant">已額滿</span><span data-copy="en">Fully booked</span></span>
               </li>
               <li>
                 <p class="slot-time">11:00–11:45</p>
-                <p class="slot-name">初級課堂</p>
-                <p class="slot-venue">大埔工作室 <span class="sample-tag">樣本</span></p>
-                <span class="slot-status is-open">可預約</span>
+                <p class="slot-name"><span data-copy="zh-Hant">初級課堂</span><span data-copy="en">Beginner Lesson</span></p>
+                <p class="slot-venue"><span data-copy="zh-Hant">大埔工作室</span><span data-copy="en">Tai Po Studio</span> <span class="sample-tag"><span data-copy="zh-Hant">樣本</span><span data-copy="en">Sample</span></span></p>
+                <span class="slot-status is-open"><span data-copy="zh-Hant">可預約</span><span data-copy="en">Available</span></span>
               </li>
               <li>
                 <p class="slot-time">14:00–15:30</p>
-                <p class="slot-name">演奏會預備</p>
-                <p class="slot-venue">沙田大會堂 <span class="sample-tag">樣本時段</span></p>
-                <span class="slot-status is-full">已額滿</span>
+                <p class="slot-name"><span data-copy="zh-Hant">演奏會預備</span><span data-copy="en">Concert Preparation</span></p>
+                <p class="slot-venue"><span data-copy="zh-Hant">沙田大會堂</span><span data-copy="en">Sha Tin Town Hall</span> <span class="sample-tag"><span data-copy="zh-Hant">樣本時段</span><span data-copy="en">Sample slot</span></span></p>
+                <span class="slot-status is-full"><span data-copy="zh-Hant">已額滿</span><span data-copy="en">Fully booked</span></span>
               </li>
             </ul>
           </section>
-          <section class="day-col is-rest" aria-label="星期日">
-            <h3>星期日</h3>
-            <p class="rest-note">休息，或按活動另行通知（樣本）</p>
+          <section class="day-col is-rest" aria-label="Sunday" data-aria-zh="星期日" data-aria-en="Sunday">
+            <h3><span data-copy="zh-Hant">星期日</span><span data-copy="en">Sunday</span></h3>
+            <p class="rest-note"><span data-copy="zh-Hant">休息，或按活動另行通知（樣本）</span><span data-copy="en">Rest, or as announced for events (sample)</span></p>
           </section>
         </div>
       </section>
 
       <section class="section" id="payment" data-reveal>
-        <p class="section-kicker">樣本</p>
-        <h2>收費與轉數快</h2>
+        <p class="section-kicker">
+          <span data-copy="zh-Hant">樣本</span>
+          <span data-copy="en">Sample</span>
+        </p>
+        <h2>
+          <span data-copy="zh-Hant">收費與轉數快</span>
+          <span data-copy="en">Fees and Faster Payment</span>
+        </h2>
         <p class="section-lead">
-          以下收費與轉數快資料均為概念樣本，並非真實收款帳戶。請勿轉帳或掃描任何圖示。
+          <span data-copy="zh-Hant">以下收費與轉數快資料均為概念樣本，並非真實收款帳戶。請勿轉帳或掃描任何圖示。</span>
+          <span data-copy="en">The fees and FPS / Faster Payment details below are all concept samples, not a live receiving account. Do not transfer money or scan any graphic.</span>
         </p>
         <ul class="fee-list">
           <li>
-            <span>兒童初學（45 分鐘）</span>
-            <span>HK$480（樣本）</span>
+            <span><span data-copy="zh-Hant">兒童初學（45 分鐘）</span><span data-copy="en">Children's Beginner (45 minutes)</span></span>
+            <span><span data-copy="zh-Hant">HK$480（樣本）</span><span data-copy="en">HK$480 (sample)</span></span>
           </li>
           <li>
-            <span>初級課堂（45 分鐘）</span>
-            <span>HK$520（樣本）</span>
+            <span><span data-copy="zh-Hant">初級課堂（45 分鐘）</span><span data-copy="en">Beginner Lesson (45 minutes)</span></span>
+            <span><span data-copy="zh-Hant">HK$520（樣本）</span><span data-copy="en">HK$520 (sample)</span></span>
           </li>
           <li>
-            <span>中級／成人課堂（45 分鐘）</span>
-            <span>HK$560（樣本）</span>
+            <span><span data-copy="zh-Hant">中級／成人課堂（45 分鐘）</span><span data-copy="en">Intermediate / Adult Lesson (45 minutes)</span></span>
+            <span><span data-copy="zh-Hant">HK$560（樣本）</span><span data-copy="en">HK$560 (sample)</span></span>
           </li>
           <li>
-            <span>進階／演奏預備（45 分鐘）</span>
-            <span>HK$620（樣本）</span>
+            <span><span data-copy="zh-Hant">進階／演奏預備（45 分鐘）</span><span data-copy="en">Advanced / Recital Preparation (45 minutes)</span></span>
+            <span><span data-copy="zh-Hant">HK$620（樣本）</span><span data-copy="en">HK$620 (sample)</span></span>
           </li>
         </ul>
 
@@ -243,28 +321,47 @@
               </svg>
             </span>
             <span class="fps-summary-text">
-              <span class="fps-summary-title">轉數快 / FPS</span>
-              <span class="fps-summary-hint">撳開查看收費樣版</span>
+              <span class="fps-summary-title">
+                <span data-copy="zh-Hant">轉數快 / FPS</span>
+                <span data-copy="en">FPS / Faster Payment</span>
+              </span>
+              <span class="fps-summary-hint">
+                <span data-copy="zh-Hant">撳開查看收費樣版</span>
+                <span data-copy="en">Open to view the payment sample</span>
+              </span>
             </span>
           </summary>
           <div class="fps-panel">
-            <span class="sample-tag">概念樣本</span>
-            <h3>轉數快收款樣版</h3>
+            <span class="sample-tag"><span data-copy="zh-Hant">概念樣本</span><span data-copy="en">Concept sample</span></span>
+            <h3>
+              <span data-copy="zh-Hant">轉數快收款樣版</span>
+              <span data-copy="en">FPS Payment Sample</span>
+            </h3>
             <p class="fps-warning">
-              此面板只作版面示範，並非可使用的收款帳戶。識別碼為虛構字樣，圖示亦不可掃描。請勿轉帳。
+              <span data-copy="zh-Hant">此面板只作版面示範，並非可使用的收款帳戶。識別碼為虛構字樣，圖示亦不可掃描。請勿轉帳。</span>
+              <span data-copy="en">This panel is a layout demonstration only, not a usable receiving account. The identifier is fictional, and the graphic cannot be scanned. Do not transfer money.</span>
             </p>
             <dl class="fps-meta">
               <div>
-                <dt>收款人（樣本）</dt>
+                <dt>
+                  <span data-copy="zh-Hant">收款人（樣本）</span>
+                  <span data-copy="en">Payee (sample)</span>
+                </dt>
                 <dd class="teacher-name">Asia Chow</dd>
               </div>
               <div>
-                <dt>FPS 識別碼（樣本）</dt>
+                <dt>
+                  <span data-copy="zh-Hant">FPS 識別碼（樣本）</span>
+                  <span data-copy="en">FPS Identifier (sample)</span>
+                </dt>
                 <dd>NOT-A-REAL-FPS-ID</dd>
               </div>
             </dl>
-            <div class="fps-qr-placeholder" role="img" aria-label="不可掃描的樣本圖示，並非真實轉數快二維碼">
-              <span>樣本圖示<br />不可掃描</span>
+            <div class="fps-qr-placeholder" role="img" aria-label="A sample graphic that cannot be scanned; this is not a real FPS QR code" data-aria-zh="不可掃描的樣本圖示，並非真實轉數快二維碼" data-aria-en="A sample graphic that cannot be scanned; this is not a real FPS QR code">
+              <span>
+                <span data-copy="zh-Hant">樣本圖示<br />不可掃描</span>
+                <span data-copy="en">Sample graphic<br />Not scannable</span>
+              </span>
             </div>
           </div>
         </details>
@@ -272,11 +369,19 @@
     </main>
 
     <footer class="site-footer" data-reveal>
-      <p class="footer-name"><span class="teacher-name">Asia Chow</span> · 鋼琴老師</p>
-      <p class="footer-note">
-        本頁的課堂時間、收費與轉數快收款資料均為概念樣本，並非可預約時段或真實收款帳戶。教師姓名、證書與活動同樣只供版面參考。
+      <p class="footer-name">
+        <span class="teacher-name">Asia Chow</span>
+        <span data-copy="zh-Hant"> · 鋼琴老師</span>
+        <span data-copy="en"> · Piano Teacher</span>
       </p>
-      <a class="footer-schedule" href="../">返回鋼琴老師介紹</a>
+      <p class="footer-note">
+        <span data-copy="zh-Hant">本頁的課堂時間、收費與轉數快收款資料均為概念樣本，並非可預約時段或真實收款帳戶。教師姓名、證書與活動同樣只供版面參考。</span>
+        <span data-copy="en">The lesson times, fees and FPS payment details on this page are concept samples, not bookable slots or a live receiving account. The teacher's name, certificates and events are likewise for layout only.</span>
+      </p>
+      <a class="footer-schedule" href="../">
+        <span data-copy="zh-Hant">返回鋼琴老師介紹</span>
+        <span data-copy="en">Back to the piano teacher page</span>
+      </a>
     </footer>
 
     <script src="../script.js" defer></script>

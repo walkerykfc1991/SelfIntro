@@ -1,14 +1,35 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script>
+      (function () {
+        var KEY = "piano-lang";
+        var lang = "en";
+        try {
+          var q = new URLSearchParams(location.search).get("lang");
+          if (q === "en" || q === "zh" || q === "zh-Hant") {
+            lang = q === "en" ? "en" : "zh-Hant";
+          } else {
+            var saved = localStorage.getItem(KEY);
+            if (saved === "en" || saved === "zh-Hant") lang = saved;
+          }
+        } catch (e) {}
+        document.documentElement.lang = lang;
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#140F0C" />
-    <title>鋼琴老師介紹（概念樣本）</title>
+    <title
+      data-copy-zh="鋼琴老師介紹（概念樣本）"
+      data-copy-en="Piano Teacher Introduction (Concept Sample)"
+    >Piano Teacher Introduction (Concept Sample)</title>
     <meta
       name="description"
-      content="鋼琴老師 Asia Chow 的鋼琴教學介紹概念樣本。課堂涵蓋初學與持續進修，並有演奏會與溫暖的工作室氣氛。本頁內容均為概念樣本。"
+      data-copy-zh="鋼琴老師 Asia Chow 的鋼琴教學介紹概念樣本。課堂涵蓋初學與持續進修，並有演奏會與溫暖的工作室氣氛。本頁內容均為概念樣本。"
+      data-copy-en="A concept sample of piano teacher Asia Chow's teaching page. Lessons cover beginners and continuing students, with recitals and a warm studio atmosphere. All content on this page is a concept sample."
+      content="A concept sample of piano teacher Asia Chow's teaching page. Lessons cover beginners and continuing students, with recitals and a warm studio atmosphere. All content on this page is a concept sample."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,10 +41,42 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <a class="skip-link" href="#intro">跳至內容</a>
+    <a class="skip-link" href="#intro">
+      <span data-copy="zh-Hant">跳至內容</span>
+      <span data-copy="en">Skip to content</span>
+    </a>
 
     <div class="topbar">
-      <a class="schedule-link" href="schedule/">時間表與收費</a>
+      <div class="topbar-start">
+        <div class="lang-menu">
+          <button
+            type="button"
+            class="lang-toggle"
+            id="lang-toggle"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="lang-popup"
+          >
+            <span class="lang-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="visually-hidden">
+              <span data-copy="zh-Hant">選擇語言</span>
+              <span data-copy="en">Choose language</span>
+            </span>
+          </button>
+          <div class="lang-popup" id="lang-popup" hidden role="menu" aria-labelledby="lang-toggle">
+            <p class="lang-popup-label">
+              <span data-copy="zh-Hant">語言</span>
+              <span data-copy="en">Language</span>
+            </p>
+            <button type="button" class="lang-option" role="menuitem" data-lang="zh-Hant">中文</button>
+            <button type="button" class="lang-option" role="menuitem" data-lang="en">English</button>
+          </div>
+        </div>
+        <a class="schedule-link" href="schedule/">
+          <span data-copy="zh-Hant">時間表與收費</span>
+          <span data-copy="en">Timetable &amp; Fees</span>
+        </a>
+      </div>
       <div class="topbar-links">
         <a
           class="ig-icon"
@@ -64,183 +117,262 @@
       </div>
       <div class="hero-copy">
         <h1 class="teacher-name">Asia Chow</h1>
-        <p class="hero-title">鋼琴老師</p>
+        <p class="hero-title">
+          <span data-copy="zh-Hant">鋼琴老師</span>
+          <span data-copy="en">Piano Teacher</span>
+        </p>
       </div>
     </header>
 
     <main>
       <section class="section" id="intro" data-reveal>
-        <p class="section-kicker">課堂</p>
-        <h2>關於課堂</h2>
+        <p class="section-kicker">
+          <span data-copy="zh-Hant">課堂</span>
+          <span data-copy="en">Lessons</span>
+        </p>
+        <h2>
+          <span data-copy="zh-Hant">關於課堂</span>
+          <span data-copy="en">About the Lessons</span>
+        </h2>
         <p class="intro-copy">
-          歡迎來到這間琴房。無論你是剛開始認識黑白鍵，還是想把已經學過的曲子繼續練下去，這裏都有一份從容的節奏等你。課堂在溫暖的工作室裏進行，既照顧基礎，也讓興趣慢慢生長。
+          <span data-copy="zh-Hant">歡迎來到這間琴房。無論你是剛開始認識黑白鍵，還是想把已經學過的曲子繼續練下去，這裏都有一份從容的節奏等你。課堂在溫暖的工作室裏進行，既照顧基礎，也讓興趣慢慢生長。</span>
+          <span data-copy="en">Welcome to this studio. Whether you are just beginning to know the black and white keys, or want to keep practising pieces you already know, there is an unhurried rhythm waiting for you here. Lessons take place in a warm studio, looking after the foundations and letting interest grow in its own time.</span>
         </p>
         <p class="intro-copy">
-          學年之中亦會舉辦演奏會，讓學生把日常的練習帶到台上，與親友一同分享。鋼琴老師 <span class="teacher-name">Asia Chow</span> 希望課堂是一個可以安心坐下、把音樂慢慢打開的地方。
+          <span data-copy="zh-Hant">學年之中亦會舉辦演奏會，讓學生把日常的練習帶到台上，與親友一同分享。鋼琴老師 <span class="teacher-name">Asia Chow</span> 希望課堂是一個可以安心坐下、把音樂慢慢打開的地方。</span>
+          <span data-copy="en">Recitals are also held during the school year, so students can take everyday practice onto the stage and share it with family and friends. Piano teacher <span class="teacher-name">Asia Chow</span> hopes the lesson is a place where you can sit down at ease and slowly open up the music.</span>
         </p>
       </section>
 
       <section class="section certs" id="certs" data-reveal>
-        <p class="section-kicker">樣本</p>
-        <h2>證書與文憑</h2>
-        <p class="section-lead">以下四張文憑為虛構樣本，只供版面參考，並非真實資歷。</p>
-        <div class="certs-scroll" tabindex="0" aria-label="證書樣本，可橫向捲動">
+        <p class="section-kicker">
+          <span data-copy="zh-Hant">樣本</span>
+          <span data-copy="en">Sample</span>
+        </p>
+        <h2>
+          <span data-copy="zh-Hant">證書與文憑</span>
+          <span data-copy="en">Certificates and Diplomas</span>
+        </h2>
+        <p class="section-lead">
+          <span data-copy="zh-Hant">以下四張文憑為虛構樣本，只供版面參考，並非真實資歷。</span>
+          <span data-copy="en">The four diplomas below are fictional samples for layout only, and are not real credentials.</span>
+        </p>
+        <div class="certs-scroll" tabindex="0" aria-label="Certificate samples, scroll horizontally" data-aria-zh="證書樣本，可橫向捲動" data-aria-en="Certificate samples, scroll horizontally">
           <figure class="cert-card">
             <img src="sheet-music.jpg" alt="" />
             <figcaption>
-              <span class="sample-tag">樣本</span>
-              <h3>鋼琴教學文憑</h3>
-              <p>銀葉音樂院</p>
+              <span class="sample-tag"><span data-copy="zh-Hant">樣本</span><span data-copy="en">Sample</span></span>
+              <h3><span data-copy="zh-Hant">鋼琴教學文憑</span><span data-copy="en">Piano Teaching Diploma</span></h3>
+              <p><span data-copy="zh-Hant">銀葉音樂院</span><span data-copy="en">Silver Leaf Music Academy</span></p>
             </figcaption>
           </figure>
           <figure class="cert-card">
             <img src="sheet-music.jpg" alt="" />
             <figcaption>
-              <span class="sample-tag">樣本</span>
-              <h3>鋼琴演奏證書</h3>
-              <p>岸聲學會</p>
+              <span class="sample-tag"><span data-copy="zh-Hant">樣本</span><span data-copy="en">Sample</span></span>
+              <h3><span data-copy="zh-Hant">鋼琴演奏證書</span><span data-copy="en">Piano Performance Certificate</span></h3>
+              <p><span data-copy="zh-Hant">岸聲學會</span><span data-copy="en">Shore Voice Society</span></p>
             </figcaption>
           </figure>
           <figure class="cert-card">
             <img src="sheet-music.jpg" alt="" />
             <figcaption>
-              <span class="sample-tag">樣本</span>
-              <h3>兒童啟蒙教學證書</h3>
-              <p>晴川音樂社</p>
+              <span class="sample-tag"><span data-copy="zh-Hant">樣本</span><span data-copy="en">Sample</span></span>
+              <h3><span data-copy="zh-Hant">兒童啟蒙教學證書</span><span data-copy="en">Children's Beginner Teaching Certificate</span></h3>
+              <p><span data-copy="zh-Hant">晴川音樂社</span><span data-copy="en">Qingchuan Music Society</span></p>
             </figcaption>
           </figure>
           <figure class="cert-card">
             <img src="sheet-music.jpg" alt="" />
             <figcaption>
-              <span class="sample-tag">樣本</span>
-              <h3>伴奏與重奏證書</h3>
-              <p>木蘭室內樂坊</p>
+              <span class="sample-tag"><span data-copy="zh-Hant">樣本</span><span data-copy="en">Sample</span></span>
+              <h3><span data-copy="zh-Hant">伴奏與重奏證書</span><span data-copy="en">Accompaniment and Ensemble Certificate</span></h3>
+              <p><span data-copy="zh-Hant">木蘭室內樂坊</span><span data-copy="en">Magnolia Chamber Workshop</span></p>
             </figcaption>
           </figure>
         </div>
       </section>
 
       <section class="section" id="events" data-reveal>
-        <p class="section-kicker">行程</p>
-        <h2>近期活動</h2>
-        <p class="section-lead">下列活動為概念樣本。點選地址可查看地圖位置。</p>
+        <p class="section-kicker">
+          <span data-copy="zh-Hant">行程</span>
+          <span data-copy="en">Dates</span>
+        </p>
+        <h2>
+          <span data-copy="zh-Hant">近期活動</span>
+          <span data-copy="en">Upcoming Events</span>
+        </h2>
+        <p class="section-lead">
+          <span data-copy="zh-Hant">下列活動為概念樣本。點選地址可查看地圖位置。</span>
+          <span data-copy="en">The events below are concept samples. Tap an address to see the map location.</span>
+        </p>
         <ul class="events-list">
           <li class="event-card">
-            <img src="recital-hall.jpg" alt="空置的演奏廳，暖色燈光照在舞台上的三角琴" />
+            <img src="recital-hall.jpg" alt="An empty recital hall, with warm light on a grand piano on the stage" data-alt-zh="空置的演奏廳，暖色燈光照在舞台上的三角琴" data-alt-en="An empty recital hall, with warm light on a grand piano on the stage" />
             <div class="event-body">
-              <p class="event-when">2026年12月13日（星期日）　下午 3:00</p>
-              <h3>學生冬季音樂會</h3>
-              <p class="event-venue">沙田大會堂</p>
+              <p class="event-when">
+                <span data-copy="zh-Hant">2026年12月13日（星期日）　下午 3:00</span>
+                <span data-copy="en">Sunday, 13 December 2026, 3:00 pm</span>
+              </p>
+              <h3><span data-copy="zh-Hant">學生冬季音樂會</span><span data-copy="en">Students' Winter Concert</span></h3>
+              <p class="event-venue"><span data-copy="zh-Hant">沙田大會堂</span><span data-copy="en">Sha Tin Town Hall</span></p>
               <button
                 type="button"
                 class="addr-btn"
                 data-lat="22.3812779"
                 data-lng="114.1900620"
-                data-title="學生冬季音樂會"
-                data-venue="沙田大會堂"
-                data-pin="沙田大會堂"
-                data-caption="香港新界沙田源禾路一號"
+                data-title-zh="學生冬季音樂會"
+                data-title-en="Students' Winter Concert"
+                data-venue-zh="沙田大會堂"
+                data-venue-en="Sha Tin Town Hall"
+                data-pin-zh="沙田大會堂"
+                data-pin-en="Sha Tin Town Hall"
+                data-caption-zh="香港新界沙田源禾路一號"
+                data-caption-en="1 Yuen Wo Road, Sha Tin, New Territories, Hong Kong"
               >
                 <svg class="pin-icon" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
                 </svg>
-                <span>香港新界沙田源禾路一號</span>
+                <span>
+                  <span data-copy="zh-Hant">香港新界沙田源禾路一號</span>
+                  <span data-copy="en">1 Yuen Wo Road, Sha Tin, New Territories, Hong Kong</span>
+                </span>
               </button>
             </div>
           </li>
           <li class="event-card">
-            <img src="studio-lesson.jpg" alt="溫暖的鋼琴工作室，譜架上放着樂譜，沒有人物" />
+            <img src="studio-lesson.jpg" alt="A warm piano studio with sheet music on the stand and no people" data-alt-zh="溫暖的鋼琴工作室，譜架上放着樂譜，沒有人物" data-alt-en="A warm piano studio with sheet music on the stand and no people" />
             <div class="event-body">
-              <p class="event-when">2027年1月10日（星期日）　下午 2:30</p>
-              <h3>成人初學體驗課</h3>
-              <p class="event-venue">大埔工作室 <span class="sample-tag">樣本</span></p>
+              <p class="event-when">
+                <span data-copy="zh-Hant">2027年1月10日（星期日）　下午 2:30</span>
+                <span data-copy="en">Sunday, 10 January 2027, 2:30 pm</span>
+              </p>
+              <h3><span data-copy="zh-Hant">成人初學體驗課</span><span data-copy="en">Adult Beginner Taster Lesson</span></h3>
+              <p class="event-venue"><span data-copy="zh-Hant">大埔工作室</span><span data-copy="en">Tai Po Studio</span> <span class="sample-tag"><span data-copy="zh-Hant">樣本</span><span data-copy="en">Sample</span></span></p>
               <button
                 type="button"
                 class="addr-btn"
                 data-lat="22.4518298"
                 data-lng="114.1680313"
-                data-title="成人初學體驗課"
-                data-venue="大埔工作室"
-                data-pin="大埔文娛中心（樣本）"
-                data-caption="新界大埔安邦路（地圖標示大埔文娛中心位置，樣本）"
+                data-title-zh="成人初學體驗課"
+                data-title-en="Adult Beginner Taster Lesson"
+                data-venue-zh="大埔工作室"
+                data-venue-en="Tai Po Studio"
+                data-pin-zh="大埔文娛中心（樣本）"
+                data-pin-en="Tai Po Civic Centre (sample)"
+                data-caption-zh="新界大埔安邦路（地圖標示大埔文娛中心位置，樣本）"
+                data-caption-en="On Pong Road, Tai Po, New Territories (the map marks the location of Tai Po Civic Centre; sample)"
                 data-sample="true"
               >
                 <svg class="pin-icon" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
                 </svg>
-                <span>新界大埔安邦路（地圖標示大埔文娛中心位置，樣本）</span>
+                <span>
+                  <span data-copy="zh-Hant">新界大埔安邦路（地圖標示大埔文娛中心位置，樣本）</span>
+                  <span data-copy="en">On Pong Road, Tai Po, New Territories (the map marks the location of Tai Po Civic Centre; sample)</span>
+                </span>
               </button>
             </div>
           </li>
           <li class="event-card">
-            <img src="studio-lesson.jpg" alt="溫暖的鋼琴工作室，譜架上放着樂譜，沒有人物" />
+            <img src="studio-lesson.jpg" alt="A warm piano studio with sheet music on the stand and no people" data-alt-zh="溫暖的鋼琴工作室，譜架上放着樂譜，沒有人物" data-alt-en="A warm piano studio with sheet music on the stand and no people" />
             <div class="event-body">
-              <p class="event-when">2027年2月14日（星期日）　下午 4:00</p>
-              <h3>鋼琴二重奏工作坊</h3>
-              <p class="event-venue">大埔工作室 <span class="sample-tag">樣本</span></p>
+              <p class="event-when">
+                <span data-copy="zh-Hant">2027年2月14日（星期日）　下午 4:00</span>
+                <span data-copy="en">Sunday, 14 February 2027, 4:00 pm</span>
+              </p>
+              <h3><span data-copy="zh-Hant">鋼琴二重奏工作坊</span><span data-copy="en">Piano Duet Workshop</span></h3>
+              <p class="event-venue"><span data-copy="zh-Hant">大埔工作室</span><span data-copy="en">Tai Po Studio</span> <span class="sample-tag"><span data-copy="zh-Hant">樣本</span><span data-copy="en">Sample</span></span></p>
               <button
                 type="button"
                 class="addr-btn"
                 data-lat="22.4518298"
                 data-lng="114.1680313"
-                data-title="鋼琴二重奏工作坊"
-                data-venue="大埔工作室"
-                data-pin="大埔文娛中心（樣本）"
-                data-caption="新界大埔安邦路（地圖標示大埔文娛中心位置，樣本）"
+                data-title-zh="鋼琴二重奏工作坊"
+                data-title-en="Piano Duet Workshop"
+                data-venue-zh="大埔工作室"
+                data-venue-en="Tai Po Studio"
+                data-pin-zh="大埔文娛中心（樣本）"
+                data-pin-en="Tai Po Civic Centre (sample)"
+                data-caption-zh="新界大埔安邦路（地圖標示大埔文娛中心位置，樣本）"
+                data-caption-en="On Pong Road, Tai Po, New Territories (the map marks the location of Tai Po Civic Centre; sample)"
                 data-sample="true"
               >
                 <svg class="pin-icon" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
                 </svg>
-                <span>新界大埔安邦路（地圖標示大埔文娛中心位置，樣本）</span>
+                <span>
+                  <span data-copy="zh-Hant">新界大埔安邦路（地圖標示大埔文娛中心位置，樣本）</span>
+                  <span data-copy="en">On Pong Road, Tai Po, New Territories (the map marks the location of Tai Po Civic Centre; sample)</span>
+                </span>
               </button>
             </div>
           </li>
           <li class="event-card">
-            <img src="recital-hall.jpg" alt="空置的演奏廳，暖色燈光照在舞台上的三角琴" />
+            <img src="recital-hall.jpg" alt="An empty recital hall, with warm light on a grand piano on the stage" data-alt-zh="空置的演奏廳，暖色燈光照在舞台上的三角琴" data-alt-en="An empty recital hall, with warm light on a grand piano on the stage" />
             <div class="event-body">
-              <p class="event-when">2027年3月21日（星期日）　下午 3:00</p>
-              <h3>春季公開演奏會</h3>
-              <p class="event-venue">科學館演藝廳 <span class="sample-tag">樣本</span></p>
+              <p class="event-when">
+                <span data-copy="zh-Hant">2027年3月21日（星期日）　下午 3:00</span>
+                <span data-copy="en">Sunday, 21 March 2027, 3:00 pm</span>
+              </p>
+              <h3><span data-copy="zh-Hant">春季公開演奏會</span><span data-copy="en">Spring Public Recital</span></h3>
+              <p class="event-venue"><span data-copy="zh-Hant">科學館演藝廳</span><span data-copy="en">Science Museum Auditorium</span> <span class="sample-tag"><span data-copy="zh-Hant">樣本</span><span data-copy="en">Sample</span></span></p>
               <button
                 type="button"
                 class="addr-btn"
                 data-lat="22.3009308"
                 data-lng="114.1775211"
-                data-title="春季公開演奏會"
-                data-venue="科學館演藝廳"
-                data-pin="香港科學館（樣本）"
-                data-caption="香港九龍尖沙咀東部科學館道二號（地圖標示香港科學館位置，樣本）。科學館演藝廳為樣本場地名稱。"
+                data-title-zh="春季公開演奏會"
+                data-title-en="Spring Public Recital"
+                data-venue-zh="科學館演藝廳"
+                data-venue-en="Science Museum Auditorium"
+                data-pin-zh="香港科學館（樣本）"
+                data-pin-en="Hong Kong Science Museum (sample)"
+                data-caption-zh="香港九龍尖沙咀東部科學館道二號（地圖標示香港科學館位置，樣本）。科學館演藝廳為樣本場地名稱。"
+                data-caption-en="2 Science Museum Road, Tsim Sha Tsui East, Kowloon, Hong Kong (the map marks the location of Hong Kong Science Museum; sample). Science Museum Auditorium is a sample venue name."
                 data-sample="true"
               >
                 <svg class="pin-icon" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
                 </svg>
-                <span>香港九龍尖沙咀東部科學館道二號（地圖標示香港科學館位置，樣本）</span>
+                <span>
+                  <span data-copy="zh-Hant">香港九龍尖沙咀東部科學館道二號（地圖標示香港科學館位置，樣本）</span>
+                  <span data-copy="en">2 Science Museum Road, Tsim Sha Tsui East, Kowloon, Hong Kong (the map marks the location of Hong Kong Science Museum; sample)</span>
+                </span>
               </button>
             </div>
           </li>
           <li class="event-card">
-            <img src="studio-lesson.jpg" alt="溫暖的鋼琴工作室，譜架上放着樂譜，沒有人物" />
+            <img src="studio-lesson.jpg" alt="A warm piano studio with sheet music on the stand and no people" data-alt-zh="溫暖的鋼琴工作室，譜架上放着樂譜，沒有人物" data-alt-en="A warm piano studio with sheet music on the stand and no people" />
             <div class="event-body">
-              <p class="event-when">2027年4月18日（星期日）　上午 11:00</p>
-              <h3>家長觀課日</h3>
-              <p class="event-venue">大埔工作室 <span class="sample-tag">樣本</span></p>
+              <p class="event-when">
+                <span data-copy="zh-Hant">2027年4月18日（星期日）　上午 11:00</span>
+                <span data-copy="en">Sunday, 18 April 2027, 11:00 am</span>
+              </p>
+              <h3><span data-copy="zh-Hant">家長觀課日</span><span data-copy="en">Parents' Observation Day</span></h3>
+              <p class="event-venue"><span data-copy="zh-Hant">大埔工作室</span><span data-copy="en">Tai Po Studio</span> <span class="sample-tag"><span data-copy="zh-Hant">樣本</span><span data-copy="en">Sample</span></span></p>
               <button
                 type="button"
                 class="addr-btn"
                 data-lat="22.4518298"
                 data-lng="114.1680313"
-                data-title="家長觀課日"
-                data-venue="大埔工作室"
-                data-pin="大埔文娛中心（樣本）"
-                data-caption="新界大埔安邦路（地圖標示大埔文娛中心位置，樣本）"
+                data-title-zh="家長觀課日"
+                data-title-en="Parents' Observation Day"
+                data-venue-zh="大埔工作室"
+                data-venue-en="Tai Po Studio"
+                data-pin-zh="大埔文娛中心（樣本）"
+                data-pin-en="Tai Po Civic Centre (sample)"
+                data-caption-zh="新界大埔安邦路（地圖標示大埔文娛中心位置，樣本）"
+                data-caption-en="On Pong Road, Tai Po, New Territories (the map marks the location of Tai Po Civic Centre; sample)"
                 data-sample="true"
               >
                 <svg class="pin-icon" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
                 </svg>
-                <span>新界大埔安邦路（地圖標示大埔文娛中心位置，樣本）</span>
+                <span>
+                  <span data-copy="zh-Hant">新界大埔安邦路（地圖標示大埔文娛中心位置，樣本）</span>
+                  <span data-copy="en">On Pong Road, Tai Po, New Territories (the map marks the location of Tai Po Civic Centre; sample)</span>
+                </span>
               </button>
             </div>
           </li>
@@ -249,11 +381,19 @@
     </main>
 
     <footer class="site-footer" data-reveal>
-      <p class="footer-name"><span class="teacher-name">Asia Chow</span> · 鋼琴老師</p>
-      <p class="footer-note">
-        本頁及時間表與收費頁的教師姓名、證書、活動、課堂時間與轉數快收款資料均為概念樣本，並非真實資歷、已確認行程、可預約時段或真實收款帳戶。
+      <p class="footer-name">
+        <span class="teacher-name">Asia Chow</span>
+        <span data-copy="zh-Hant"> · 鋼琴老師</span>
+        <span data-copy="en"> · Piano Teacher</span>
       </p>
-      <a class="footer-schedule" href="schedule/">時間表與收費</a>
+      <p class="footer-note">
+        <span data-copy="zh-Hant">本頁及時間表與收費頁的教師姓名、證書、活動、課堂時間與轉數快收款資料均為概念樣本，並非真實資歷、已確認行程、可預約時段或真實收款帳戶。</span>
+        <span data-copy="en">The teacher's name, certificates, events, lesson times and FPS payment details on this page and the timetable and fees page are all concept samples. They are not real credentials, confirmed dates, bookable slots, or a live receiving account.</span>
+      </p>
+      <a class="footer-schedule" href="schedule/">
+        <span data-copy="zh-Hant">時間表與收費</span>
+        <span data-copy="en">Timetable &amp; Fees</span>
+      </a>
     </footer>
 
     <dialog class="map-dialog" id="map-dialog" aria-labelledby="map-title">
@@ -262,9 +402,12 @@
           <h2 id="map-title"></h2>
           <p class="map-caption" id="map-caption"></p>
         </div>
-        <button type="button" class="map-close" data-close-map>關閉</button>
+        <button type="button" class="map-close" data-close-map>
+          <span data-copy="zh-Hant">關閉</span>
+          <span data-copy="en">Close</span>
+        </button>
       </div>
-      <div class="event-map" id="event-map" role="region" aria-label="活動地點地圖"></div>
+      <div class="event-map" id="event-map" role="region" aria-label="Event location map" data-aria-zh="活動地點地圖" data-aria-en="Event location map"></div>
       <p class="map-note" id="map-note"></p>
     </dialog>
 
