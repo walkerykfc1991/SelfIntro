@@ -5,7 +5,14 @@
  */
 
 import type { Vec3 } from "@/lib/mat4";
-import type { Mesh } from "@/lib/plate-mesh";
+
+export type Mesh = {
+  positions: Float32Array;
+  normals: Float32Array;
+  ao: Float32Array;
+  indices: Uint16Array | Uint32Array;
+  indexType: "u16" | "u32";
+};
 
 const FOV = (28 * Math.PI) / 180;
 const WAVE_AMP = 1.28;

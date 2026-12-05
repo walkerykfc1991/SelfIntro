@@ -1,4 +1,4 @@
-/** Column-major 4x4 matrices for the hero sculpture. */
+/** Column-major 4x4 matrices for the WebGL background. */
 
 export type Mat4 = Float32Array;
 export type Vec3 = [number, number, number];
